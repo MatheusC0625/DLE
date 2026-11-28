@@ -29,6 +29,30 @@ function portrait(id: string) {
 
 export const fmaCharacters: FmaCharacter[] = [
   {
+    id: "trisha-elric",
+    name: "Trisha Elric",
+    species: "Humano",
+    affiliations: ["Independente"],
+    stateAlchemist: "Não",
+    homeland: "Resembool",
+    age: 33,
+    aliveAtEnd: "Não",
+    occupation: "Mãe de Edward e Alphonse (falecida)",
+    portrait: portrait("trisha-elric"),
+  },
+  {
+    id: "grumman",
+    name: "Grumman",
+    species: "Humano",
+    affiliations: ["Exército Estadual de Amestris"],
+    stateAlchemist: "Não",
+    homeland: "Amestris Central",
+    age: 62,
+    aliveAtEnd: "Sim",
+    occupation: "General, avô de Riza Hawkeye; vira Führer no final",
+    portrait: portrait("grumman"),
+  },
+  {
     id: "edward-elric",
     name: "Edward Elric",
     species: "Humano",
