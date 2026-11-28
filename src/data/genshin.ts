@@ -1,4 +1,4 @@
-import type { AttributeDef, Character, Theme } from "../types";
+import type { AttributeDef, Character, Hint, Theme } from "../types";
 
 export type GenshinCharacter = Character & {
   element: string;
@@ -16,7 +16,7 @@ export const genshinAttributes: AttributeDef<GenshinCharacter>[] = [
   { key: "bodyType", label: "Tipo", type: "exact" },
 ];
 
-export const genshinCharacters: GenshinCharacter[] = [
+const genshinCharactersRaw: GenshinCharacter[] = [
   // Mondstadt
   { id: "diluc", name: "Diluc", element: "Pyro", weapon: "Espadão", nation: "Mondstadt", rarity: "5★", bodyType: "Homem" },
   { id: "kaeya", name: "Kaeya", element: "Cryo", weapon: "Espada", nation: "Mondstadt", rarity: "4★", bodyType: "Homem" },
@@ -106,11 +106,20 @@ export const genshinCharacters: GenshinCharacter[] = [
   { id: "tartaglia", name: "Tartaglia (Childe)", element: "Hydro", weapon: "Arco", nation: "Snezhnaya", rarity: "5★", bodyType: "Homem" },
 ];
 
+export const genshinCharacters: GenshinCharacter[] = genshinCharactersRaw.map((c) => ({
+  ...c,
+  portrait: `/characters/genshin/${c.id}.jpg`,
+}));
+
+export const genshinHints: Hint[] = [];
+
 export const genshinTheme: Theme = {
   id: "genshin",
   title: "Genshin Impact",
   subtitle: "Adivinhe o personagem jogável de Genshin Impact",
   accent: "#0ea5e9",
+  background: "/backgrounds/genshin.jpg",
   characters: genshinCharacters,
   attributes: genshinAttributes,
+  hints: genshinHints,
 };

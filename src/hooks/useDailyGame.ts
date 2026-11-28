@@ -59,11 +59,13 @@ export function useDailyGame(theme: Theme) {
 
   const guessedIds = new Set(day.guessIds);
   const remainingCharacters = theme.characters.filter((c) => !guessedIds.has(c.id));
+  const wrongGuessCount = guesses.length - (day.won ? 1 : 0);
 
   return {
     secret,
     guesses,
     won: day.won,
+    wrongGuessCount,
     streak: streak.count,
     submitGuess,
     remainingCharacters,

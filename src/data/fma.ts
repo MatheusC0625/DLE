@@ -1,4 +1,4 @@
-import type { AttributeDef, Character, Theme } from "../types";
+import type { AttributeDef, Character, HintDef, Theme } from "../types";
 
 export type FmaCharacter = Character & {
   species: string;
@@ -6,6 +6,8 @@ export type FmaCharacter = Character & {
   stateAlchemist: "Sim" | "Não";
   homeland: string;
   age: number;
+  aliveAtEnd: "Sim" | "Não";
+  occupation: string;
 };
 
 export const fmaAttributes: AttributeDef<FmaCharacter>[] = [
@@ -16,6 +18,15 @@ export const fmaAttributes: AttributeDef<FmaCharacter>[] = [
   { key: "age", label: "Idade", type: "numeric" },
 ];
 
+export const fmaHints: HintDef<FmaCharacter>[] = [
+  { key: "aliveAtEnd", label: "Estado vital", unlockAfter: 3 },
+  { key: "occupation", label: "Ocupação", unlockAfter: 5 },
+];
+
+function portrait(id: string) {
+  return `/characters/fma/${id}.jpg`;
+}
+
 export const fmaCharacters: FmaCharacter[] = [
   {
     id: "edward-elric",
@@ -25,6 +36,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Sim",
     homeland: "Resembool",
     age: 15,
+    aliveAtEnd: "Sim",
+    occupation: "Alquimista Estatal (Fullmetal)",
+    portrait: portrait("edward-elric"),
   },
   {
     id: "alphonse-elric",
@@ -34,6 +48,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Resembool",
     age: 14,
+    aliveAtEnd: "Sim",
+    occupation: "Estudante de alquimia",
+    portrait: portrait("alphonse-elric"),
   },
   {
     id: "roy-mustang",
@@ -43,6 +60,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Sim",
     homeland: "Amestris Central",
     age: 29,
+    aliveAtEnd: "Sim",
+    occupation: "Coronel / Alquimista Estatal (Flame)",
+    portrait: portrait("roy-mustang"),
   },
   {
     id: "riza-hawkeye",
@@ -52,6 +72,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Amestris Central",
     age: 29,
+    aliveAtEnd: "Sim",
+    occupation: "Primeiro-tenente",
+    portrait: portrait("riza-hawkeye"),
   },
   {
     id: "winry-rockbell",
@@ -61,6 +84,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Resembool",
     age: 15,
+    aliveAtEnd: "Sim",
+    occupation: "Mecânica de automail",
+    portrait: portrait("winry-rockbell"),
   },
   {
     id: "alex-louis-armstrong",
@@ -70,6 +96,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Sim",
     homeland: "Amestris Central",
     age: 29,
+    aliveAtEnd: "Sim",
+    occupation: "Major / Alquimista Estatal (Strong Arm)",
+    portrait: portrait("alex-louis-armstrong"),
   },
   {
     id: "maes-hughes",
@@ -79,6 +108,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Amestris Central",
     age: 30,
+    aliveAtEnd: "Não",
+    occupation: "Tenente-coronel",
+    portrait: portrait("maes-hughes"),
   },
   {
     id: "izumi-curtis",
@@ -88,6 +120,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Dublith",
     age: 34,
+    aliveAtEnd: "Sim",
+    occupation: "Açougueira / alquimista autodidata",
+    portrait: portrait("izumi-curtis"),
   },
   {
     id: "scar",
@@ -97,6 +132,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Ishval",
     age: 30,
+    aliveAtEnd: "Sim",
+    occupation: "Ex-monge, vingador Ishvalita",
+    portrait: portrait("scar"),
   },
   {
     id: "olivier-mira-armstrong",
@@ -106,6 +144,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Amestris Central",
     age: 33,
+    aliveAtEnd: "Sim",
+    occupation: "General de Fort Briggs",
+    portrait: portrait("olivier-mira-armstrong"),
   },
   {
     id: "ling-yao",
@@ -115,6 +156,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xing",
     age: 18,
+    aliveAtEnd: "Sim",
+    occupation: "Príncipe de Xing (clã Yao)",
+    portrait: portrait("ling-yao"),
   },
   {
     id: "may-chang",
@@ -124,6 +168,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xing",
     age: 12,
+    aliveAtEnd: "Sim",
+    occupation: "Princesa de Xing (clã Chang)",
+    portrait: portrait("may-chang"),
   },
   {
     id: "van-hohenheim",
@@ -133,6 +180,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xerxes",
     age: 400,
+    aliveAtEnd: "Não",
+    occupation: "Ex-escravo filosofal, pai dos Elric",
+    portrait: portrait("van-hohenheim"),
   },
   {
     id: "father",
@@ -142,6 +192,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xerxes",
     age: 400,
+    aliveAtEnd: "Não",
+    occupation: "Homúnculo original, vilão principal",
+    portrait: portrait("father"),
   },
   {
     id: "lust",
@@ -151,6 +204,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xerxes",
     age: 400,
+    aliveAtEnd: "Não",
+    occupation: "Homúnculo (Luxúria)",
+    portrait: portrait("lust"),
   },
   {
     id: "envy",
@@ -160,6 +216,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xerxes",
     age: 400,
+    aliveAtEnd: "Não",
+    occupation: "Homúnculo (Inveja)",
+    portrait: portrait("envy"),
   },
   {
     id: "gluttony",
@@ -169,6 +228,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xerxes",
     age: 400,
+    aliveAtEnd: "Não",
+    occupation: "Homúnculo (Gula)",
+    portrait: portrait("gluttony"),
   },
   {
     id: "greed",
@@ -178,6 +240,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xerxes",
     age: 400,
+    aliveAtEnd: "Não",
+    occupation: "Homúnculo (Cobiça)",
+    portrait: portrait("greed"),
   },
   {
     id: "wrath-king-bradley",
@@ -187,6 +252,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xerxes",
     age: 400,
+    aliveAtEnd: "Não",
+    occupation: "Führer da Amestris / Homúnculo (Ira)",
+    portrait: portrait("wrath-king-bradley"),
   },
   {
     id: "pride-selim-bradley",
@@ -196,6 +264,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xerxes",
     age: 400,
+    aliveAtEnd: "Sim",
+    occupation: "Homúnculo (Soberba)",
+    portrait: portrait("pride-selim-bradley"),
   },
   {
     id: "sloth",
@@ -205,6 +276,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Xerxes",
     age: 400,
+    aliveAtEnd: "Não",
+    occupation: "Homúnculo (Preguiça)",
+    portrait: portrait("sloth"),
   },
   {
     id: "heinkel",
@@ -214,6 +288,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Amestris Central",
     age: 29,
+    aliveAtEnd: "Sim",
+    occupation: "Soldado quimera (faro de cão)",
+    portrait: portrait("heinkel"),
   },
   {
     id: "alex-armstrong-sig",
@@ -223,6 +300,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Dublith",
     age: 38,
+    aliveAtEnd: "Sim",
+    occupation: "Açougueiro",
+    portrait: portrait("alex-armstrong-sig"),
   },
   {
     id: "yoki",
@@ -232,6 +312,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Não",
     homeland: "Youswell",
     age: 23,
+    aliveAtEnd: "Sim",
+    occupation: "Ex-prefeito corrupto, depois aliado cômico",
+    portrait: portrait("yoki"),
   },
   {
     id: "kimblee",
@@ -241,6 +324,9 @@ export const fmaCharacters: FmaCharacter[] = [
     stateAlchemist: "Sim",
     homeland: "Amestris Central",
     age: 34,
+    aliveAtEnd: "Não",
+    occupation: "Alquimista Estatal (Crimson)",
+    portrait: portrait("kimblee"),
   },
 ];
 
@@ -249,6 +335,8 @@ export const fmaTheme: Theme = {
   title: "Fullmetal Alchemist",
   subtitle: "Adivinhe o personagem de Fullmetal Alchemist: Brotherhood",
   accent: "#b91c1c",
+  background: "/backgrounds/fma.jpg",
   characters: fmaCharacters,
   attributes: fmaAttributes,
+  hints: fmaHints,
 };

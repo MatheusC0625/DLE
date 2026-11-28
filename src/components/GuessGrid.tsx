@@ -1,4 +1,5 @@
 import type { Attribute, Guess } from "../types";
+import { PortraitAvatar } from "./PortraitAvatar";
 
 const statusClass: Record<string, string> = {
   correct: "bg-emerald-600/80 border-emerald-500 text-white",
@@ -32,7 +33,7 @@ export function GuessGrid({
       <div className="min-w-[640px]">
         <div
           className="grid gap-1.5 text-xs font-medium text-neutral-400"
-          style={{ gridTemplateColumns: `140px repeat(${attributes.length}, 1fr)` }}
+          style={{ gridTemplateColumns: `72px repeat(${attributes.length}, 1fr)` }}
         >
           <div />
           {attributes.map((attr) => (
@@ -46,12 +47,10 @@ export function GuessGrid({
           {guesses.map((guess, index) => (
             <div
               key={`${guess.character.id}-${index}`}
-              className="grid gap-1.5"
-              style={{ gridTemplateColumns: `140px repeat(${attributes.length}, 1fr)` }}
+              className="grid items-center gap-1.5"
+              style={{ gridTemplateColumns: `72px repeat(${attributes.length}, 1fr)` }}
             >
-              <div className="flex items-center truncate rounded-lg border border-neutral-700 bg-[#111214] px-2 py-2.5 text-sm font-medium text-neutral-100">
-                {guess.character.name}
-              </div>
+              <PortraitAvatar name={guess.character.name} src={guess.character.portrait} size={56} />
               {guess.cells.map((cell, i) => (
                 <div
                   key={i}

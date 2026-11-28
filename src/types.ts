@@ -14,11 +14,25 @@ export type Attribute = {
   type: AttributeType;
 };
 
+/** Authoring-time hint def: a spoiler revealed after enough wrong guesses. */
+export type HintDef<T> = {
+  key: keyof T & string;
+  label: string;
+  unlockAfter: number;
+};
+
+/** Widened, theme-agnostic hint def. */
+export type Hint = {
+  key: string;
+  label: string;
+  unlockAfter: number;
+};
+
 export type Character = {
   id: string;
   name: string;
   aliases?: string[];
-  image?: string;
+  portrait?: string;
   [key: string]: unknown;
 };
 
@@ -29,8 +43,10 @@ export type Theme = {
   title: string;
   subtitle: string;
   accent: string;
+  background?: string;
   characters: Character[];
   attributes: Attribute[];
+  hints: Hint[];
 };
 
 export type CellStatus = "correct" | "partial" | "wrong";

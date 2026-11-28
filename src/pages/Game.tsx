@@ -4,6 +4,7 @@ import { useDailyGame } from "../hooks/useDailyGame";
 import { GuessInput } from "../components/GuessInput";
 import { GuessGrid } from "../components/GuessGrid";
 import { WinBanner } from "../components/WinBanner";
+import { HintsPanel } from "../components/HintsPanel";
 import type { Theme, ThemeId } from "../types";
 
 export default function Game() {
@@ -25,34 +26,44 @@ export default function Game() {
 }
 
 function GameBoard({ theme }: { theme: Theme }) {
-  const { secret, guesses, won, streak, submitGuess, remainingCharacters } = useDailyGame(theme);
+  const { secret, guesses, won, wrongGuessCount, streak, submitGuess, remainingCharacters } =
+    useDailyGame(theme);
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
-      <div>
-        <Link to="/" className="text-sm text-neutral-400 hover:text-neutral-200">
-          ← Trocar jogo
-        </Link>
-        <h1 className="mt-2 text-2xl font-semibold text-neutral-50">{theme.title}</h1>
-        <p className="text-sm text-neutral-400">{theme.subtitle}</p>
+    <div
+      className="flex flex-1 flex-col bg-cover bg-center bg-fixed"
+      style={theme.background ? { backgroundImage: `url(${theme.background})` } : undefined}
+    >
+      <div className="flex flex-1 flex-col bg-black/70">
+        <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 px-4 py-8 sm:px-6 sm:py-10">
+          <div>
+            <Link to="/" className="text-sm text-neutral-300 hover:text-neutral-100">
+              ← Trocar jogo
+            </Link>
+            <h1 className="mt-2 text-2xl font-semibold text-neutral-50">{theme.title}</h1>
+            <p className="text-sm text-neutral-300">{theme.subtitle}</p>
+          </div>
+
+          <HintsPanel hints={theme.hints} secret={secret} wrongGuessCount={wrongGuessCount} />
+
+          {won ? (
+            <WinBanner
+              character={secret}
+              guessCount={guesses.length}
+              streak={streak}
+              accent={theme.accent}
+            />
+          ) : (
+            <GuessInput
+              characters={remainingCharacters}
+              accent={theme.accent}
+              onGuess={submitGuess}
+            />
+          )}
+
+          <GuessGrid guesses={guesses} attributes={theme.attributes} />
+        </div>
       </div>
-
-      {won ? (
-        <WinBanner
-          character={secret}
-          guessCount={guesses.length}
-          streak={streak}
-          accent={theme.accent}
-        />
-      ) : (
-        <GuessInput
-          characters={remainingCharacters}
-          accent={theme.accent}
-          onGuess={submitGuess}
-        />
-      )}
-
-      <GuessGrid guesses={guesses} attributes={theme.attributes} />
     </div>
   );
 }
